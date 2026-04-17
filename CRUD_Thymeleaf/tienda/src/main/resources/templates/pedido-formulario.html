@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${modoEdicion} ? 'Editar Pedido' : 'Nuevo Pedido'"></title>
+    <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --brawl-blue: #2a75ff;
+            --brawl-yellow: #ffce00;
+            --brawl-border: #000000;
+            --brawl-orange: #ff9000;
+            --brawl-red: #ff3e3e;
+            --brawl-green: #44ff44;
+        }
+
+        body {
+            font-family: 'Luckiest Guy', cursive;
+            background: radial-gradient(circle, #ff9000 0%, #8b4500 100%);
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: #fdfdfd;
+            padding: 35px;
+            border-radius: 40px;
+            border: 8px solid var(--brawl-border);
+            box-shadow: 12px 12px 0px rgba(0,0,0,0.3);
+            width: 100%;
+            max-width: 480px;
+            text-align: center;
+        }
+
+        h1 {
+            color: var(--brawl-yellow);
+            font-size: 2.6rem;
+            margin-bottom: 25px;
+            text-shadow: 4px 4px 0 #000;
+            -webkit-text-stroke: 1.2px black;
+        }
+
+        .campo {
+            margin-bottom: 18px;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            color: #333;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 14px;
+            border: 4px solid var(--brawl-border);
+            border-radius: 18px;
+            box-sizing: border-box;
+            font-family: 'Luckiest Guy', cursive;
+            font-size: 1rem;
+            background: #f0f0f0;
+            transition: transform 0.1s;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            background: white;
+            transform: scale(1.01);
+        }
+
+        .error {
+            background-color: var(--brawl-red);
+            color: white;
+            font-size: 0.85rem;
+            margin-top: 6px;
+            padding: 6px 12px;
+            border-radius: 12px;
+            border: 2px solid black;
+        }
+
+        .acciones {
+            margin-top: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 16px;
+            border: 4px solid var(--brawl-border);
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 1.5rem;
+            font-family: 'Luckiest Guy', cursive;
+            text-transform: uppercase;
+            text-shadow: 2px 2px 0 #000;
+            text-decoration: none;
+            display: inline-block;
+            box-sizing: border-box;
+            color: white;
+        }
+
+        .btn-guardar {
+            background-color: var(--brawl-green);
+            box-shadow: 0 6px 0 #008f00;
+        }
+
+        .btn-guardar:active {
+            box-shadow: 0 2px 0 #008f00;
+            transform: translateY(4px);
+        }
+
+        .btn-cancelar {
+            background-color: #777;
+            font-size: 1.1rem;
+            box-shadow: 0 4px 0 #444;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1 th:text="${modoEdicion} ? 'EDITAR PEDIDO' : 'REGISTRAR PEDIDO'">NUEVO</h1>
+
+    <form th:action="@{/pedidos/guardar}"
+          th:object="${pedido}"
+          method="post">
+
+        <input type="hidden" th:field="*{idPedido}">
+
+        <div class="campo">
+            <label>Fecha del Pedido</label>
+            <input type="date" th:field="*{fechaPedido}">
+            <div class="error" th:if="${#fields.hasErrors('fechaPedido')}" th:errors="*{fechaPedido}"></div>
+        </div>
+
+        <div class="campo">
+            <label>Total de la Compra ($)</label>
+            <input type="number" step="0.01" th:field="*{totalPedido}" placeholder="0.00">
+            <div class="error" th:if="${#fields.hasErrors('totalPedido')}" th:errors="*{totalPedido}"></div>
+        </div>
+
+        <div class="campo">
+            <label>Usuario / Brawler</label>
+            <select th:field="*{usuario.idUsuario}">
+                <option value="" disabled selected>¿Quién realiza la compra?</option>
+                <option th:each="u : ${usuarios}"
+                        th:value="${u.idUsuario}"
+                        th:text="${u.nombreUsuario}"></option>
+            </select>
+            <div class="error" th:if="${#fields.hasErrors('usuario')}" th:errors="*{usuario}"></div>
+        </div>
+
+        <div class="acciones">
+            <button type="submit" class="btn btn-guardar">
+                ¡FINALIZAR PEDIDO!
+            </button>
+
+            <a th:href="@{/pedidos}" class="btn btn-cancelar">REGRESAR AL HISTORIAL</a>
+        </div>
+    </form>
+</div>
+
+</body>
+</html>

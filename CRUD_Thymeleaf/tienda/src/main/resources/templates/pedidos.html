@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brawl Shop - Pedidos</title>
+    <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --brawl-blue: #2a75ff; --brawl-yellow: #ffce00; --brawl-border: #000000;
+            --brawl-purple: #a442ff; --brawl-red: #ff3e3e; --brawl-green: #44ff44;
+            --brawl-orange: #ff9000;
+        }
+
+        body {
+            font-family: 'Luckiest Guy', cursive;
+            background: radial-gradient(circle, #ff9000 0%, #8b4500 100%);
+            margin: 0; padding: 20px; color: white; min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1000px; margin: 0 auto; background: rgba(0, 0, 0, 0.4);
+            padding: 30px; border-radius: 40px; border: 8px solid var(--brawl-border);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+        }
+
+        .titulo {
+            text-align: center; font-size: 3.5rem; color: var(--brawl-yellow);
+            text-shadow: 4px 4px 0 #000; -webkit-text-stroke: 1.5px black; margin-bottom: 30px;
+        }
+
+        .header-actions { display: flex; gap: 15px; margin-bottom: 25px; justify-content: center; }
+
+        .btn {
+            font-family: 'Luckiest Guy', cursive; text-decoration: none;
+            padding: 12px 25px; font-size: 1.2rem; border: 4px solid var(--brawl-border);
+            border-radius: 15px; color: white; text-shadow: 2px 2px 0 #000; cursor: pointer;
+            transition: transform 0.1s;
+        }
+        .btn:active { transform: scale(0.95); }
+
+        .btn-nuevo { background-color: var(--brawl-green); box-shadow: 0 6px 0 #008f00; }
+        .btn-home { background-color: var(--brawl-blue); box-shadow: 0 6px 0 #003087; }
+
+        .table-container { background: white; border-radius: 25px; overflow: hidden; border: 6px solid var(--brawl-border); }
+        table { width: 100%; border-collapse: collapse; color: #333; }
+        thead { background-color: var(--brawl-orange); color: white; }
+        th { padding: 18px; text-shadow: 2px 2px 0 #000; font-size: 1.2rem; border-bottom: 6px solid var(--brawl-border); }
+        td { padding: 15px; border-bottom: 2px solid #ddd; text-align: center; font-size: 1.1rem; }
+
+        .badge-date { background: #eee; padding: 5px 10px; border-radius: 10px; font-size: 0.9rem; border: 1px solid #ccc; }
+        .badge-user { color: var(--brawl-purple); font-weight: bold; text-transform: uppercase; }
+        .badge-total { background: #27ae60; color: white; padding: 5px 12px; border-radius: 12px; border: 2px solid black; text-shadow: 1px 1px 0 #000; }
+
+        .btn-action {
+            width: 40px; height: 40px; border: 3px solid black; border-radius: 12px;
+            display: flex; align-items: center; justify-content: center; cursor: pointer;
+            text-decoration: none; color: white; text-shadow: 1px 1px 0 #000;
+        }
+        .btn-edit { background-color: var(--brawl-yellow); color: black; text-shadow: none; box-shadow: 0 4px 0 #b39200; }
+        .btn-delete { background-color: var(--brawl-red); box-shadow: 0 4px 0 #b30000; border: none; font-family: 'Luckiest Guy'; font-size: 1.1rem; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1 class="titulo">HISTORIAL DE PEDIDOS</h1>
+
+    <div class="header-actions">
+        <a th:href="@{/}" class="btn btn-home">ATRÁS</a>
+        <a th:href="@{/pedidos/nuevo}" class="btn btn-nuevo">NUEVO PEDIDO</a>
+    </div>
+
+    <div class="table-container">
+        <table>
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>FECHA</th>
+                <th>USUARIO / BRAWLER</th>
+                <th>TOTAL</th>
+                <th>ACCIONES</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="ped : ${pedidos}">
+                <td><b th:text="${ped.idPedido}"></b></td>
+                <td><span class="badge-date" th:text="${ped.fechaPedido}"></span></td>
+                <td><span class="badge-user" th:text="${ped.usuario.nombreUsuario}"></span></td>
+                <td><span class="badge-total" th:text="'$' + ${ped.totalPedido}"></span></td>
+                <td>
+                    <div style="display: flex; justify-content: center; gap: 8px;">
+                        <a th:href="@{/pedidos/editar/{id}(id=${ped.idPedido})}" class="btn-action btn-edit">✎</a>
+                        <form th:action="@{/pedidos/eliminar}" method="post" onsubmit="return confirm('¿ELIMINAR ESTE PEDIDO?');">
+                            <input type="hidden" name="idPedido" th:value="${ped.idPedido}">
+                            <button type="submit" class="btn-action btn-delete">X</button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+</body>
+</html>

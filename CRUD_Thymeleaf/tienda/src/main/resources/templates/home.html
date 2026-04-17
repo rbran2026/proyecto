@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tienda Max - Menú Principal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --brawl-blue: #2a75ff;
+            --brawl-yellow: #ffce00;
+            --brawl-dark-blue: #003087;
+            --brawl-border: #000000;
+            --brawl-orange: #ff9000;
+            --brawl-purple: #a442ff;
+            --brawl-green: #44ff44;
+            --brawl-red: #ff3e3e;
+        }
+
+        body {
+            font-family: 'Luckiest Guy', cursive;
+            background: radial-gradient(circle, #2a75ff 0%, #003087 100%);
+            margin: 0;
+            color: white;
+            min-height: 100vh;
+            letter-spacing: 1px;
+            overflow-x: hidden;
+        }
+
+        /* --- NAVBAR --- */
+        nav {
+            background-color: rgba(0, 0, 0, 0.5);
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 6px solid var(--brawl-border);
+        }
+
+        .logo-text {
+            font-size: 2.2rem;
+            color: var(--brawl-yellow);
+            text-shadow: 3px 3px 0 #000;
+            -webkit-text-stroke: 1px black;
+        }
+
+        .btn-logout {
+            background-color: var(--brawl-red);
+            color: white;
+            padding: 10px 25px;
+            border: 4px solid var(--brawl-border);
+            border-radius: 15px;
+            cursor: pointer;
+            font-family: 'Luckiest Guy', cursive;
+            font-size: 1.2rem;
+            box-shadow: 0 5px 0 #8b0000;
+            transition: 0.1s;
+        }
+
+        .btn-logout:active {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 #8b0000;
+        }
+
+        /* --- CONTENEDOR PRINCIPAL --- */
+        .main-menu {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 20px;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            text-shadow: 5px 5px 0 #000;
+            margin-bottom: 50px;
+            -webkit-text-stroke: 1px black;
+        }
+
+        /* --- GRID DE BOTONES DE GESTIÓN --- */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+            width: 100%;
+            max-width: 1000px;
+        }
+
+        .menu-button {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 30px;
+            border: 6px solid var(--brawl-border);
+            border-radius: 30px;
+            text-decoration: none;
+            color: white;
+            transition: transform 0.2s, filter 0.2s;
+            box-shadow: 0 10px 0 rgba(0,0,0,0.3);
+            position: relative;
+        }
+
+        .menu-button:hover {
+            transform: scale(1.05) rotate(-1deg);
+            filter: brightness(1.1);
+        }
+
+        .menu-button:active {
+            transform: translateY(5px);
+            box-shadow: 0 5px 0 rgba(0,0,0,0.3);
+        }
+
+        /* Iconos circulares dentro del botón */
+        .icon-circle {
+            width: 80px;
+            height: 80px;
+            background: white;
+            border: 4px solid black;
+            border-radius: 50%;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2.5rem;
+        }
+
+        .menu-button span {
+            font-size: 1.8rem;
+            text-shadow: 2px 2px 0 #000;
+        }
+
+        /* Colores por sección */
+        .btn-usuarios { background: var(--brawl-purple); box-shadow: 0 10px 0 #6a00d1; }
+        .btn-categorias { background: var(--brawl-orange); box-shadow: 0 10px 0 #b36500; }
+        .btn-productos { background: var(--brawl-green); box-shadow: 0 10px 0 #008f00; color: #000; }
+        .btn-productos span { text-shadow: none; } /* Texto oscuro para el verde brillante */
+        .btn-pedidos { background: var(--brawl-blue); box-shadow: 0 10px 0 #0044cc; }
+
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="logo-text">TIENDA MAX</div>
+    <div style="display: flex; align-items: center; gap: 20px;">
+        <span>ADMIN: <span th:text="${#authentication.name}">USUARIO</span></span>
+        <form th:action="@{/logout}" method="post">
+            <button type="submit" class="btn-logout">SALIR</button>
+        </form>
+    </div>
+</nav>
+
+<div class="main-menu">
+    <h1>PANEL DE CONTROL</h1>
+
+    <div class="menu-grid">
+        <a th:href="@{/usuarios}" class="menu-button btn-usuarios">
+            <div class="icon-circle">👤</div>
+            <span>USUARIOS</span>
+        </a>
+
+        <a th:href="@{/categorias}" class="menu-button btn-categorias">
+            <div class="icon-circle">📁</div>
+            <span>CATEGORÍAS</span>
+        </a>
+
+        <a th:href="@{/productos}" class="menu-button btn-productos">
+            <div class="icon-circle">⚔️</div>
+            <span>PRODUCTOS</span>
+        </a>
+
+        <a th:href="@{/pedidos}" class="menu-button btn-pedidos">
+            <div class="icon-circle">📜</div>
+            <span>PEDIDOS</span>
+        </a>
+    </div>
+</div>
+
+</body>
+</html>
